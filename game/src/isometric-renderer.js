@@ -426,9 +426,10 @@ TB.drawPlayerAndMount = function drawPlayerAndMount(ctx, view, now) {
   ctx.font = '800 13px system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillStyle = 'rgba(12,34,48,0.8)';
-  ctx.beginPath(); ctx.roundRect(c.x - 34, c.y - 96 - (mount === 'kite' ? 0 : 0), 68, 20, 10); ctx.fill();
+  const plateY = c.y - (mount === 'skiff' ? 112 : 96);
+  ctx.beginPath(); ctx.roundRect(c.x - 34, plateY, 68, 20, 10); ctx.fill();
   ctx.fillStyle = '#ffffff';
-  ctx.fillText('YOU · ' + TB.MOUNTS[p.mount].id.toUpperCase(), c.x, c.y - 82);
+  ctx.fillText('YOU · ' + TB.MOUNTS[p.mount].id.toUpperCase(), c.x, plateY + 14);
 };
 
 TB.drawQuestRoute = function drawQuestRoute(ctx, view, now) {

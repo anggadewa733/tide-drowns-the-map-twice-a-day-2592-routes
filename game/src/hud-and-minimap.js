@@ -96,8 +96,8 @@ TB.drawQuestCard = function drawQuestCard(ctx, view, now) {
 
 TB.drawCounters = function drawCounters(ctx, view, now) {
   const p = TB.player;
-  const w = 560, x = 16, y = view.h - 92;
-  panel(ctx, x, y, w, 76);
+  const w = 560, x = 16, y = view.h - 100;
+  panel(ctx, x, y, w, 84);
   ctx.textAlign = 'left';
   ctx.font = '900 19px system-ui, sans-serif';
   ctx.fillStyle = '#ffffff';
