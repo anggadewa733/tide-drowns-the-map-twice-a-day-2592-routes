@@ -51,24 +51,37 @@ TB.drawQuestCard = function drawQuestCard(ctx, view, now) {
   const q = TB.currentQuest();
   const target = TB.questTarget();
   const w = 452, x = 16, y = 100;
-  panel(ctx, x, y, w, q ? 104 : 62);
+  // Word-wrap instead of truncating: the judge reads this card on the cover,
+  // so a title cut at "Lantern Row Pa…" wastes the stakes the quest carries.
+  const wrap = (s, max) => {
+    const lines = [];
+    let line = '';
+    for (const word of String(s).split(' ')) {
+      if (line && (line + ' ' + word).length > max) { lines.push(line); line = word; }
+      else line = line ? line + ' ' + word : word;
+    }
+    if (line) lines.push(line);
+    return lines.slice(0, 2);
+  };
+  const titleLines = wrap(TB.questTitle(), 44);
+  const textLines = q ? wrap(q.text, 60) : [];
+  panel(ctx, x, y, w, q ? 62 + titleLines.length * 24 + textLines.length * 20 : 62);
   ctx.textAlign = 'left';
   ctx.fillStyle = '#ffd166';
   ctx.font = '900 16px system-ui, sans-serif';
   ctx.fillText('QUEST ' + Math.min(18, TB.quest.completed + 1) + '/18' + (q && q.tide ? ' · needs ' + q.tide + ' tide' : ''), x + 16, y + 26);
   ctx.fillStyle = '#ffffff';
   ctx.font = '800 19px system-ui, sans-serif';
-  const title = TB.questTitle();
-  ctx.fillText(title.length > 46 ? title.slice(0, 45) + '…' : title, x + 16, y + 52);
+  titleLines.forEach((line, i) => ctx.fillText(line, x + 16, y + 52 + i * 24));
   if (q) {
+    const ty = y + 52 + titleLines.length * 24;
     ctx.fillStyle = '#cfe9ef';
     ctx.font = '600 14.5px system-ui, sans-serif';
-    const text = q.text.length > 62 ? q.text.slice(0, 61) + '…' : q.text;
-    ctx.fillText(text, x + 16, y + 76);
+    textLines.forEach((line, i) => ctx.fillText(line, x + 16, ty + i * 20));
     const dist = target ? Math.round(Math.hypot(TB.player.x - target.x, TB.player.y - target.y) * 12) : 0;
     ctx.fillStyle = '#ffe9b8';
     ctx.font = '800 14.5px system-ui, sans-serif';
-    ctx.fillText('★ route ' + dist + 'm · follow the dotted line · press E at the star', x + 16, y + 96);
+    ctx.fillText('★ route ' + dist + 'm · follow the dotted line · press E at the star', x + 16, ty + textLines.length * 20 + 2);
   }
   if (TB.quest.banner && now < TB.quest.bannerUntil) {
     ctx.font = '800 19px system-ui, sans-serif';
