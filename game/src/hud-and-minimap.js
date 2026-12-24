@@ -86,30 +86,30 @@ TB.drawQuestCard = function drawQuestCard(ctx, view, now) {
   if (TB.quest.banner && now < TB.quest.bannerUntil) {
     ctx.font = '800 19px system-ui, sans-serif';
     const tw = ctx.measureText(TB.quest.banner).width;
-    panel(ctx, view.w / 2 - tw / 2 - 20, view.h - 148, tw + 40, 42, 0.9);
+    panel(ctx, view.w / 2 - tw / 2 - 20, view.h - 162, tw + 40, 42, 0.9);
     ctx.fillStyle = '#ffd166';
     ctx.textAlign = 'center';
-    ctx.fillText(TB.quest.banner, view.w / 2, view.h - 120);
+    ctx.fillText(TB.quest.banner, view.w / 2, view.h - 134);
     ctx.textAlign = 'left';
   }
 };
 
 TB.drawCounters = function drawCounters(ctx, view, now) {
   const p = TB.player;
-  const w = 560, x = 16, y = view.h - 100;
-  panel(ctx, x, y, w, 84);
+  const w = 576, x = 16, y = view.h - 110;
+  panel(ctx, x, y, w, 94);
   ctx.textAlign = 'left';
   ctx.font = '900 19px system-ui, sans-serif';
   ctx.fillStyle = '#ffffff';
-  ctx.fillText('🧭 ' + p.districtName, x + 16, y + 28);
+  ctx.fillText('🧭 ' + p.districtName, x + 16, y + 30);
   ctx.font = '800 16.5px system-ui, sans-serif';
   ctx.fillStyle = '#ffe9b8';
   ctx.fillText(
     'Districts ' + p.districtsVisited.size + '/12 · Landmarks ' + p.landmarksFound + '/12 · Pearls ' + p.pearls + '/60 · Quests ' + TB.quest.completed + '/18',
-    x + 16, y + 54);
+    x + 16, y + 58);
   ctx.fillStyle = '#9fd8ef';
-  ctx.font = '700 15px system-ui, sans-serif';
-  ctx.fillText('Mount: ' + TB.mountName() + '  [F] change · WASD move · Shift sprint · E interact · M atlas', x + 16, y + 72);
+  ctx.font = '700 14.5px system-ui, sans-serif';
+  ctx.fillText('Mount: ' + TB.mountName() + '  [F] change · WASD move · Shift sprint · E interact · M atlas', x + 16, y + 82);
   if (TB.MOUNTS[p.mount].id === 'kite') {
     ctx.fillStyle = 'rgba(255,255,255,0.2)';
     ctx.beginPath(); ctx.roundRect(x + w - 130, y + 12, 112, 10, 5); ctx.fill();
