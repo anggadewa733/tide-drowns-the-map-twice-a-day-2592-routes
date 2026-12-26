@@ -1,5 +1,9 @@
 # The Tide Drowns the Map Twice a Day
 
+[![make.fun · best-open-world-game-20261224-0000](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![rank](https://make.fun/badge/best-open-world-game-20261224-0000/anggadewa733/tide-drowns-the-map-twice-a-day-2592-routes/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![reward](https://make.fun/badge/best-open-world-game-20261224-0000/anggadewa733/tide-drowns-the-map-twice-a-day-2592-routes/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+
 ![make.fun open world bounty](https://img.shields.io/badge/make.fun-open%20world%20game-ffd166)
 ![routes](https://img.shields.io/badge/routes-2%2C592-3fa7d6)
 ![districts](https://img.shields.io/badge/districts-12-7fb84f)
